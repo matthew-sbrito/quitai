@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #f6f1e7;
+  --color-paper-raised: #fbf8f1;
+  --color-ink: #1b1611;
+  --color-ink-soft: #5c5347;
+  --color-line: #e0d5bf;
+  --color-teal: #117e7b;
+  --color-teal-strong: #0b3d66;
+  --color-teal-soft: #e1f3ee;
+  --color-amber: #b85c2c;
+  --color-amber-soft: #f3e2cd;
+  --color-sage: #3f6a52;
+  --color-sage-soft: #dfe9e0;
+
+  /* Fixed (non-theme-flipping) surface for permanently-dark panels, e.g. the
+     results ledger and footer — these should stay dark-on-light regardless
+     of the visitor's OS color scheme. */
+  --color-deep: #1b1611;
+  --color-cream: #f6f1e7;
+  --color-mint: #58d1b0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #16120e;
+    --color-paper-raised: #1e1811;
+    --color-ink: #f3ecdd;
+    --color-ink-soft: #b6a992;
+    --color-line: #362b1c;
+    --color-teal: #58d1b0;
+    --color-teal-strong: #8ee6cc;
+    --color-teal-soft: #123330;
+    --color-amber: #e2a06a;
+    --color-amber-soft: #3a2717;
+    --color-sage: #8fc0a3;
+    --color-sage-soft: #1e3327;
+  }
+}
+
+::selection {
+  background: var(--color-teal);
+  color: var(--color-paper);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle paper grain — tactile, editorial, replaces the flat-gradient AI look */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
+}
+@media (prefers-color-scheme: dark) {
+  .grain::before {
+    mix-blend-mode: overlay;
+    opacity: 0.3;
+  }
+}
+
+/* Architectural blueprint grid — used behind the hero */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

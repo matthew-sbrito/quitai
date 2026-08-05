@@ -1,0 +1,103 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 450 450"
+    role="img"
+    aria-labelledby="title desc"
+>
+
+    <title id="title">Ícone Quitaí</title>
+    <desc id="desc">
+        Ícone geométrico modular formando uma seta ascendente.
+    </desc>
+
+    <defs>
+        <linearGradient
+            id="quitaiGradient"
+            gradientUnits="userSpaceOnUse"
+            x1="43"
+            y1="349"
+            x2="387"
+            y2="338"
+        >
+            <stop offset="0%" stop-color="#05437A" />
+            <stop offset="31%" stop-color="#0A6188" />
+            <stop offset="50%" stop-color="#0C7990" />
+            <stop offset="75%" stop-color="#4EBFA2" />
+            <stop offset="100%" stop-color="#6ECB87" />
+        </linearGradient>
+    </defs>
+
+    <!-- Módulo inferior esquerdo -->
+
+    <path
+        fill="url(#quitaiGradient)"
+        d="
+   M 220 222
+   L 209 214
+   L 191 207
+   L 174 207
+   L 155 215
+   L 48 316
+   L 40 333
+   L 40 349
+   L 47 364
+   L 58 374
+   L 73 379
+   L 187 379
+   L 207 371
+   L 217 360
+   L 222 347
+   L 222 226
+   Z
+ "
+    />
+
+    <!-- Módulo superior -->
+
+    <path
+        fill="url(#quitaiGradient)"
+        d="
+   M 294 50
+   L 273 60
+   L 155 171
+   L 152 182
+   L 157 190
+   L 169 192
+   L 281 163
+   L 287 169
+   L 287 237
+   L 289 242
+   L 330 268
+   L 338 269
+   L 342 266
+   L 342 83
+   L 336 68
+   L 325 57
+   L 309 50
+   Z
+ "
+    />
+
+    <!-- Módulo inferior direito -->
+
+    <path
+        fill="url(#quitaiGradient)"
+        d="
+   M 261 250
+   L 258 253
+   L 252 280
+   L 252 346
+   L 259 363
+   L 273 375
+   L 286 379
+   L 357 379
+   L 375 372
+   L 385 361
+   L 390 346
+   L 389 334
+   L 381 319
+   L 273 254
+   Z
+ "
+    />
+</svg>
