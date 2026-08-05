@@ -60,7 +60,7 @@ export function useCalculator() {
   function addExtraPayment() {
     setExtraPayments((current) => [
       ...current,
-      { id: createExtraPaymentId(), month: 12, amount: 5_000, type: "REDUCE_TERM" },
+      { id: createExtraPaymentId(), month: 12, amount: 5_000, type: "REDUCE_TERM", enabled: true },
     ]);
   }
 

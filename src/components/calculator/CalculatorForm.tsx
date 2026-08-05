@@ -1,8 +1,8 @@
 import type { useCalculator } from "../../hooks/useCalculator";
+import { formatMonthsAsYears } from "../../utils/formatters";
 import { CurrencyInput } from "../ui/CurrencyInput";
 import { Input } from "../ui/Input";
 import { SegmentedControl } from "../ui/SegmentedControl";
-import { formatMonthsAsYears } from "../../utils/formatters";
 
 type Calculator = ReturnType<typeof useCalculator>;
 
@@ -50,7 +50,9 @@ export function CalculatorForm({ calculator }: { calculator: Calculator }) {
           min="0"
           suffix="% a.a."
           value={annualInterestRatePercent}
-          onChange={(event) => setAnnualInterestRatePercent(Number(event.target.value))}
+          onChange={(event) =>
+            setAnnualInterestRatePercent(Number(event.target.value))
+          }
           error={errors.annualInterestRate}
         />
         <Input
@@ -62,7 +64,9 @@ export function CalculatorForm({ calculator }: { calculator: Calculator }) {
           value={termMonths}
           onChange={(event) => setTermMonths(Number(event.target.value))}
           error={errors.termMonths}
-          hint={!errors.termMonths ? formatMonthsAsYears(termMonths) : undefined}
+          hint={
+            !errors.termMonths ? formatMonthsAsYears(termMonths) : undefined
+          }
         />
       </div>
 

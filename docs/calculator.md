@@ -50,6 +50,10 @@ The calculator recalculates the payment schedule from the extra payment's month 
 - **Reduce installment (SAC)**: a new constant amortization is computed as `remaining balance ÷ remaining months`.
 - **Reduce installment (Price)**: a new fixed installment is computed with the same annuity formula above, using the remaining balance and remaining months.
 
+### Enabling/disabling an extra payment
+
+Each extra payment carries an `enabled` flag. Extra payments with `enabled: false` are skipped entirely by the simulation loop — they are not summed into the monthly totals and do not affect the balance, installment, or any output — while still remaining in the list so the user can re-enable them later without re-entering the amount, month, and type. This lets a user compare "with this extra payment" vs. "without it" without losing the entry.
+
 ### Multiple extra payments in the same month
 
 If more than one extra payment is scheduled for the same month, the calculator sums all "reduce term" amounts and all "reduce installment" amounts separately, applies the combined reduction to the balance, and — only if at least one "reduce installment" entry was included — recalculates the installment once, using the balance after all of that month's extra payments have been subtracted. This avoids any entry being silently overwritten or ignored when multiple payments land on the same month.

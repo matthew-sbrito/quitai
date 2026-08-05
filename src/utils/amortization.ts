@@ -24,6 +24,7 @@ function groupExtraPaymentsByMonth(
 ): Map<number, Record<ExtraPaymentType, number>> {
   const byMonth = new Map<number, Record<ExtraPaymentType, number>>();
   for (const payment of extraPayments) {
+    if (!payment.enabled) continue;
     const entry = byMonth.get(payment.month) ?? { REDUCE_TERM: 0, REDUCE_INSTALLMENT: 0 };
     entry[payment.type] += payment.amount;
     byMonth.set(payment.month, entry);

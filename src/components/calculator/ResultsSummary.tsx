@@ -1,8 +1,12 @@
+import type { ReactNode } from "react";
 import type { CalculatorResult } from "../../types/calculator";
 import { formatCurrencyBRL, formatMonthsAsYears } from "../../utils/formatters";
 
 const STATS: {
-  key: keyof Pick<CalculatorResult, "initialInstallment" | "totalInterest" | "totalPaid">;
+  key: keyof Pick<
+    CalculatorResult,
+    "initialInstallment" | "totalInterest" | "totalPaid"
+  >;
   label: string;
   accent?: "teal" | "amber";
 }[] = [
@@ -11,14 +15,27 @@ const STATS: {
   { key: "totalPaid", label: "Total pago" },
 ];
 
-export function ResultsSummary({ result }: { result: CalculatorResult }) {
+export function ResultsSummary({
+  result,
+  label,
+  actions,
+}: {
+  result: CalculatorResult;
+  label?: string;
+  actions?: ReactNode;
+}) {
   return (
-    <div className="grain relative border border-deep bg-deep p-6 text-cream sm:p-8">
-      <p className="relative z-10 font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
-        Resultado da simulação
-      </p>
+    <div className="grain relative border border-deep bg-deep p-4 text-cream sm:p-6">
+      <div className="relative z-10 flex items-start justify-between gap-4">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
+          {label ?? "Resultado da simulação"}
+        </p>
+        {actions && (
+          <div className="flex shrink-0 items-center gap-2">{actions}</div>
+        )}
+      </div>
 
-      <div className="relative z-10 mt-6 grid grid-cols-1 gap-6 min-[420px]:grid-cols-2 lg:grid-cols-3">
+      <div className="relative z-10 mt-6 grid grid-cols-1 gap-6 min-[420px]:grid-cols-2">
         {STATS.map((stat) => (
           <div key={stat.key} className="flex min-w-0 flex-col gap-1.5">
             <span className="text-xs text-cream/50">{stat.label}</span>

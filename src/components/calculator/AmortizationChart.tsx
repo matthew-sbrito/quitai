@@ -1,3 +1,4 @@
+import type { TooltipContentProps } from "recharts";
 import {
   CartesianGrid,
   ComposedChart,
@@ -7,26 +8,26 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { TooltipContentProps } from "recharts";
 import type { ScheduleEntry } from "../../types/calculator";
 import { formatCompactNumber, formatCurrencyBRL } from "../../utils/formatters";
 
 function ChartTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload || payload.length === 0) return null;
 
-  const balance = payload.find((entry) => entry.dataKey === "balance")?.value as
-    | number
-    | undefined;
-  const installment = payload.find((entry) => entry.dataKey === "installment")?.value as
-    | number
-    | undefined;
+  const balance = payload.find((entry) => entry.dataKey === "balance")
+    ?.value as number | undefined;
+  const installment = payload.find((entry) => entry.dataKey === "installment")
+    ?.value as number | undefined;
 
   return (
     <div className="border border-line bg-paper-raised px-4 py-3 shadow-[4px_4px_0_0_var(--color-line)]">
-      <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">Mês {label}</p>
+      <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+        Mês {label}
+      </p>
       {balance !== undefined && (
         <p className="mt-1.5 flex items-center gap-2 font-mono text-sm text-teal">
-          <span className="h-2 w-2 rounded-full bg-teal" /> Saldo {formatCurrencyBRL(balance)}
+          <span className="h-2 w-2 rounded-full bg-teal" /> Saldo{" "}
+          {formatCurrencyBRL(balance)}
         </p>
       )}
       {installment !== undefined && (
@@ -58,20 +59,31 @@ export function AmortizationChart({ schedule }: { schedule: ScheduleEntry[] }) {
 
       <div className="h-72 w-full sm:h-80">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={schedule} margin={{ top: 4, right: 4, bottom: 0, left: 4 }}>
+          <ComposedChart
+            data={schedule}
+            margin={{ top: 4, right: 4, bottom: 0, left: 4 }}
+          >
             <CartesianGrid stroke="var(--color-line)" vertical={false} />
             <XAxis
               dataKey="month"
               tickFormatter={(month: number) => `${Math.round(month / 12)}a`}
               interval="preserveStartEnd"
-              tick={{ fill: "var(--color-ink-soft)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{
+                fill: "var(--color-ink-soft)",
+                fontSize: 11,
+                fontFamily: "var(--font-mono)",
+              }}
               axisLine={{ stroke: "var(--color-line)" }}
               tickLine={false}
             />
             <YAxis
               yAxisId="balance"
               tickFormatter={(value: number) => formatCompactNumber(value)}
-              tick={{ fill: "var(--color-teal)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{
+                fill: "var(--color-teal)",
+                fontSize: 11,
+                fontFamily: "var(--font-mono)",
+              }}
               axisLine={false}
               tickLine={false}
               width={58}
@@ -80,7 +92,11 @@ export function AmortizationChart({ schedule }: { schedule: ScheduleEntry[] }) {
               yAxisId="installment"
               orientation="right"
               tickFormatter={(value: number) => formatCompactNumber(value)}
-              tick={{ fill: "var(--color-amber)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{
+                fill: "var(--color-amber)",
+                fontSize: 11,
+                fontFamily: "var(--font-mono)",
+              }}
               axisLine={false}
               tickLine={false}
               width={58}

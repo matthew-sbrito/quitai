@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Power, PowerOff, Trash2 } from "lucide-react";
 import type { useCalculator } from "../../hooks/useCalculator";
 import { useCurrencyInput } from "../../hooks/useCurrencyInput";
 import { validateExtraPaymentMonth } from "../../utils/validators";
@@ -28,7 +28,11 @@ function ExtraPaymentRow({
   const monthError = validateExtraPaymentMonth(payment.month, termMonths);
 
   return (
-    <div className="flex flex-col gap-3 border border-line bg-paper p-4">
+    <div
+      className={`flex flex-col gap-3 border border-line bg-paper p-4 ${
+        payment.enabled ? "" : "opacity-50"
+      }`}
+    >
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1.5">
           <label className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
@@ -79,6 +83,17 @@ function ExtraPaymentRow({
             ))}
           </select>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onUpdate({ enabled: !payment.enabled })}
+          aria-label={
+            payment.enabled ? "Desativar amortização extra" : "Ativar amortização extra"
+          }
+          className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-ink-soft transition-colors hover:border-teal hover:text-teal cursor-pointer"
+        >
+          {payment.enabled ? <Power size={16} /> : <PowerOff size={16} />}
+        </button>
 
         <button
           type="button"
