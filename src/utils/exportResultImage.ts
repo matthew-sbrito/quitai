@@ -10,7 +10,6 @@ async function generateImageBlob(node: HTMLDivElement): Promise<Blob | null> {
   return toBlob(node, {
     pixelRatio: 2,
     cacheBust: true,
-    backgroundColor: "#1b1611",
   });
 }
 

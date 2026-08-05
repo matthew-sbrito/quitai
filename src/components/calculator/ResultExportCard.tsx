@@ -60,7 +60,7 @@ function Logo() {
   return (
     <div className="flex items-center gap-2.5">
       <img src="/favicon.svg" className="h-9 w-9" alt="" />
-      <span className="font-display text-2xl text-cream">Quitaí</span>
+      <span className="font-display text-2xl text-ink">Quitaí</span>
     </div>
   );
 }
@@ -85,33 +85,33 @@ function ScenarioBlock({ scenario }: { scenario: ResultExportScenario }) {
   return (
     <div className="flex flex-col gap-6">
       {scenario.label && (
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
           {scenario.label}
         </p>
       )}
 
-      <div className="flex flex-col gap-2 border-b border-cream/10 pb-6 text-sm">
+      <div className="flex flex-col gap-2 border-b border-line pb-6 text-sm">
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Valor do imóvel</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Valor do imóvel</span>
+          <span className="tabular font-mono text-ink">
             {formatCurrencyBRL(propertyValue)}
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Entrada</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Entrada</span>
+          <span className="tabular font-mono text-ink">
             {formatCurrencyBRL(downPayment)}
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Valor financiado</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Valor financiado</span>
+          <span className="tabular font-mono text-ink">
             {formatCurrencyBRL(result.financedAmount)}
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Taxa de juros</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Taxa de juros</span>
+          <span className="tabular font-mono text-ink">
             {annualInterestRatePercent.toLocaleString("pt-BR", {
               maximumFractionDigits: 2,
             })}
@@ -119,21 +119,21 @@ function ScenarioBlock({ scenario }: { scenario: ResultExportScenario }) {
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Prazo</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Prazo</span>
+          <span className="tabular font-mono text-ink">
             {formatMonthsAsYears(termMonths)}
           </span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-cream/50">Sistema</span>
-          <span className="tabular font-mono text-cream">
+          <span className="text-ink-soft">Sistema</span>
+          <span className="tabular font-mono text-ink">
             {SYSTEM_LABELS[system]}
           </span>
         </div>
         {enabledExtras.length > 0 && (
           <div className="flex items-baseline justify-between gap-4">
-            <span className="text-cream/50">Aportes extras</span>
-            <span className="tabular font-mono text-cream">
+            <span className="text-ink-soft">Aportes extras</span>
+            <span className="tabular font-mono text-ink">
               {enabledExtras.length} ({formatCurrencyBRL(enabledExtrasTotal)})
             </span>
           </div>
@@ -142,28 +142,28 @@ function ScenarioBlock({ scenario }: { scenario: ResultExportScenario }) {
 
       <div className="grid grid-cols-3 gap-6">
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-cream/50">Parcela inicial</span>
-          <span className="tabular font-mono text-xl text-mint">
+          <span className="text-xs text-ink-soft">Parcela inicial</span>
+          <span className="tabular font-mono text-xl text-teal">
             {formatCurrencyBRL(result.initialInstallment)}
           </span>
         </div>
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-cream/50">Total de juros</span>
+          <span className="text-xs text-ink-soft">Total de juros</span>
           <span className="tabular font-mono text-xl text-amber">
             {formatCurrencyBRL(result.totalInterest)}
           </span>
         </div>
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-cream/50">Total pago</span>
-          <span className="tabular font-mono text-xl text-cream">
+          <span className="text-xs text-ink-soft">Total pago</span>
+          <span className="tabular font-mono text-xl text-ink">
             {formatCurrencyBRL(result.totalPaid)}
           </span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-cream/10 pt-5 text-sm text-cream/70">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-line pt-5 text-sm text-ink-soft">
         <span>Quitação prevista em</span>
-        <span className="font-mono font-semibold text-cream">
+        <span className="font-mono font-semibold text-ink">
           {formatMonthsAsYears(result.payoffMonths)}
         </span>
       </div>
@@ -181,8 +181,8 @@ function DiffSection({
   const rows = buildComparisonRows(resultA, resultB);
 
   return (
-    <div className="border-t border-cream/10 pt-6">
-      <p className="font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
+    <div className="border-t border-line pt-6">
+      <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
         Comparação entre cenários
       </p>
       <div className="mt-4 flex flex-col gap-3">
@@ -196,9 +196,9 @@ function DiffSection({
                 }`;
           const diffClassName =
             row.diff === 0
-              ? "text-cream/50"
+              ? "text-ink-soft"
               : row.diff < 0
-                ? "text-mint"
+                ? "text-sage"
                 : "text-amber";
 
           return (
@@ -206,11 +206,11 @@ function DiffSection({
               key={row.key}
               className="grid grid-cols-4 items-baseline gap-4 text-sm"
             >
-              <span className="font-semibold text-cream">{row.label}</span>
-              <span className="tabular font-mono text-cream/70">
+              <span className="font-semibold text-ink">{row.label}</span>
+              <span className="tabular font-mono text-ink-soft">
                 A: {formatDiffValue(meta.format, row.valueA)}
               </span>
-              <span className="tabular font-mono text-cream/70">
+              <span className="tabular font-mono text-ink-soft">
                 B: {formatDiffValue(meta.format, row.valueB)}
               </span>
               <span
@@ -237,13 +237,13 @@ export const ResultExportCard = forwardRef<
   return (
     <div
       ref={ref}
-      className={`grain relative flex flex-col gap-8 bg-deep p-10 text-cream ${
+      className={`grain relative flex flex-col gap-8 border border-line bg-paper-raised p-10 text-ink ${
         scenarioB ? "w-[1600px]" : "w-240"
       }`}
     >
       <div className="relative z-10 flex items-center justify-between">
         <Logo />
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
           Simulação de financiamento
         </span>
       </div>
@@ -261,7 +261,7 @@ export const ResultExportCard = forwardRef<
         </div>
       )}
 
-      <p className="relative z-10 text-xs text-cream/40">
+      <p className="relative z-10 text-xs text-ink-soft">
         Gerado em {generatedAt} · Ferramenta educacional, não constitui
         recomendação financeira.
       </p>

@@ -18,12 +18,10 @@
   --color-sage: #3f6a52;
   --color-sage-soft: #dfe9e0;
 
-  /* Fixed (non-theme-flipping) surface for permanently-dark panels, e.g. the
-     results ledger and footer — these should stay dark-on-light regardless
-     of the visitor's OS color scheme. */
+  /* Fixed (non-theme-flipping) surface for the footer, which stays
+     dark-on-light regardless of the visitor's OS color scheme. */
   --color-deep: #1b1611;
   --color-cream: #f6f1e7;
-  --color-mint: #58d1b0;
 }
 
 @media (prefers-color-scheme: dark) {

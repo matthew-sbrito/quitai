@@ -14,9 +14,11 @@ TypeScript + Tailwind CSS v4.
   `tailwind.config.js` — don't recreate one unless `@source`/plugins are needed that CSS can't
   cover. Design tokens (colors, fonts) live in the `--color-*` and `--font-*` variables inside
   `@theme`; dark mode overrides those same variables in `@media (prefers-color-scheme: dark)`.
-  `--color-deep`/`--color-cream`/`--color-mint` are fixed (non-theme-flipping) tokens reserved for
-  permanently-dark panels (footer, results summary) — don't swap them for `ink`/`paper` there, or
-  the panel will invert in dark mode.
+  `--color-deep`/`--color-cream` are fixed (non-theme-flipping) tokens reserved for the footer,
+  which stays dark-on-light regardless of the visitor's OS color scheme — don't swap them for
+  `ink`/`paper` there, or the footer will invert in dark mode. Every other panel, including the
+  calculator's result summary, comparison panel, and the exported/shared result image, follows the
+  site theme and uses the regular flipping tokens (`ink`, `paper`, `teal`, `amber`, `sage`, ...).
 - **Organized by folder, not by single feature:**
   - `components/ui/` — generic, domain-agnostic primitives (Input, Button, Card, ...).
   - `components/{layout,home,calculator,sections}/` — composition specific to each site area.

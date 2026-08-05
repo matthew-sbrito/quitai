@@ -25,9 +25,9 @@ export function ResultsSummary({
   actions?: ReactNode;
 }) {
   return (
-    <div className="grain relative border border-deep bg-deep p-4 text-cream sm:p-6">
+    <div className="grain relative border border-line bg-paper-raised p-4 text-ink sm:p-6">
       <div className="relative z-10 flex items-start justify-between gap-4">
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-cream/50">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
           {label ?? "Resultado da simulação"}
         </p>
         {actions && (
@@ -38,14 +38,14 @@ export function ResultsSummary({
       <div className="relative z-10 mt-6 grid grid-cols-1 gap-6 min-[420px]:grid-cols-2">
         {STATS.map((stat) => (
           <div key={stat.key} className="flex min-w-0 flex-col gap-1.5">
-            <span className="text-xs text-cream/50">{stat.label}</span>
+            <span className="text-xs text-ink-soft">{stat.label}</span>
             <span
               className={`tabular truncate font-mono text-xl leading-tight sm:text-2xl ${
                 stat.accent === "teal"
-                  ? "text-mint"
+                  ? "text-teal"
                   : stat.accent === "amber"
                     ? "text-amber"
-                    : "text-cream"
+                    : "text-ink"
               }`}
             >
               {formatCurrencyBRL(result[stat.key])}
@@ -54,9 +54,9 @@ export function ResultsSummary({
         ))}
       </div>
 
-      <div className="relative z-10 mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-cream/10 pt-5 text-sm text-cream/70">
+      <div className="relative z-10 mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-line pt-5 text-sm text-ink-soft">
         <span className="whitespace-nowrap">Quitação prevista em</span>
-        <span className="whitespace-nowrap font-mono font-semibold text-cream">
+        <span className="whitespace-nowrap font-mono font-semibold text-ink">
           {formatMonthsAsYears(result.payoffMonths)}
         </span>
       </div>

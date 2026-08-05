@@ -1,7 +1,11 @@
 import { Download, GitCompare, Share2, X, type LucideIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { useCalculator } from "../../hooks/useCalculator";
-import { SUPPORTS_SHARE, saveResultImage, shareResultImage } from "../../utils/exportResultImage";
+import {
+  SUPPORTS_SHARE,
+  saveResultImage,
+  shareResultImage,
+} from "../../utils/exportResultImage";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { AmortizationChart } from "./AmortizationChart";
@@ -11,7 +15,10 @@ import { ExtraPaymentsManager } from "./ExtraPaymentsManager";
 import { ResultExportCards } from "./ResultExportCards";
 import { ResultsSummary } from "./ResultsSummary";
 
-async function runImageAction(action: () => Promise<void>, setLoading: (loading: boolean) => void) {
+async function runImageAction(
+  action: () => Promise<void>,
+  setLoading: (loading: boolean) => void,
+) {
   setLoading(true);
   try {
     await action();
@@ -22,23 +29,16 @@ async function runImageAction(action: () => Promise<void>, setLoading: (loading:
   }
 }
 
-const TONE_CLASSES = {
-  dark: "border-cream/20 text-cream/70 hover:border-mint hover:text-mint",
-  light: "border-line text-ink-soft hover:border-teal hover:text-teal",
-} as const;
-
 function ImageActionButton({
   icon: Icon,
   label,
   onClick,
   disabled,
-  tone,
 }: {
   icon: LucideIcon;
   label: string;
   onClick: () => void;
   disabled?: boolean;
-  tone: "dark" | "light";
 }) {
   return (
     <button
@@ -47,7 +47,7 @@ function ImageActionButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${TONE_CLASSES[tone]}`}
+      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-line text-ink-soft transition-colors hover:border-teal hover:text-teal disabled:cursor-not-allowed disabled:opacity-40"
     >
       <Icon size={16} />
     </button>
@@ -114,12 +114,19 @@ export function CalculatorSection() {
                     <>
                       <ImageActionButton
                         icon={Download}
-                        tone="dark"
                         disabled={isExportingSingle}
-                        label={isExportingSingle ? "Gerando imagem…" : "Salvar imagem"}
+                        label={
+                          isExportingSingle
+                            ? "Gerando imagem…"
+                            : "Salvar imagem"
+                        }
                         onClick={() =>
                           runImageAction(
-                            () => saveResultImage(singleExportRef.current, "quitai-simulacao.png"),
+                            () =>
+                              saveResultImage(
+                                singleExportRef.current,
+                                "quitai-simulacao.png",
+                              ),
                             setIsExportingSingle,
                           )
                         }
@@ -127,13 +134,17 @@ export function CalculatorSection() {
                       {SUPPORTS_SHARE && (
                         <ImageActionButton
                           icon={Share2}
-                          tone="dark"
-                          disabled={isSharingSingle}
-                          label={isSharingSingle ? "Preparando…" : "Compartilhar"}
+                            disabled={isSharingSingle}
+                          label={
+                            isSharingSingle ? "Preparando…" : "Compartilhar"
+                          }
                           onClick={() =>
                             runImageAction(
                               () =>
-                                shareResultImage(singleExportRef.current, "quitai-simulacao.png"),
+                                shareResultImage(
+                                  singleExportRef.current,
+                                  "quitai-simulacao.png",
+                                ),
                               setIsSharingSingle,
                             )
                           }
@@ -183,12 +194,17 @@ export function CalculatorSection() {
                 <>
                   <ImageActionButton
                     icon={Download}
-                    tone="light"
                     disabled={isExportingCompare}
-                    label={isExportingCompare ? "Gerando imagem…" : "Salvar imagem"}
+                    label={
+                      isExportingCompare ? "Gerando imagem…" : "Salvar imagem"
+                    }
                     onClick={() =>
                       runImageAction(
-                        () => saveResultImage(compareExportRef.current, "quitai-comparacao.png"),
+                        () =>
+                          saveResultImage(
+                            compareExportRef.current,
+                            "quitai-comparacao.png",
+                          ),
                         setIsExportingCompare,
                       )
                     }
@@ -196,13 +212,15 @@ export function CalculatorSection() {
                   {SUPPORTS_SHARE && (
                     <ImageActionButton
                       icon={Share2}
-                      tone="light"
                       disabled={isSharingCompare}
                       label={isSharingCompare ? "Preparando…" : "Compartilhar"}
                       onClick={() =>
                         runImageAction(
                           () =>
-                            shareResultImage(compareExportRef.current, "quitai-comparacao.png"),
+                            shareResultImage(
+                              compareExportRef.current,
+                              "quitai-comparacao.png",
+                            ),
                           setIsSharingCompare,
                         )
                       }
