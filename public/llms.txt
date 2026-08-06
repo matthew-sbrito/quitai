@@ -1,0 +1,15 @@
+# Quitaí
+
+> Site em português (pt-BR) que ajuda brasileiros a entender financiamento imobiliário e simular,
+> com uma calculadora interativa, qual sistema de amortização (SAC ou Price) faz mais sentido para
+> o seu caso — incluindo o impacto de amortizações extraordinárias (FGTS, 13º salário, etc.) no
+> prazo e no total de juros pagos.
+
+Todo o conteúdo do site está em português do Brasil. A calculadora é o recurso principal: um
+simulador client-side que compara os sistemas SAC e Price a partir do valor do imóvel, entrada,
+taxa de juros e prazo.
+
+## Páginas
+
+- [Página inicial](https://quitai.matheusdevback.workers.dev/): landing page com apresentação do
+  produto, comparação entre SAC e Price, FAQ e a calculadora de financiamento imobiliário.

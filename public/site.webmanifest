@@ -1,0 +1,25 @@
+{
+  "name": "Quitaí — Calculadora de Financiamento Imobiliário",
+  "short_name": "Quitaí",
+  "description": "Simule seu financiamento imobiliário, compare SAC e Price e veja o impacto de amortizações extraordinárias no prazo e no total de juros pagos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "theme_color": "#117e7b",
+  "background_color": "#f6f1e7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "450x450",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

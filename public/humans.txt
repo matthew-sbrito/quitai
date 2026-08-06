@@ -1,0 +1,17 @@
+/* TEAM */
+Developer: Matheus Santos
+Contact: matheusdevback [at] gmail.com
+From: Brazil
+
+/* SITE */
+Language: Portuguese (pt-BR)
+Doctype: HTML5
+IDE: Visual Studio Code
+
+/* TECHNOLOGY COLOPHON */
+Vite
+React 19
+TypeScript
+Tailwind CSS v4
+Recharts
+lucide-react
