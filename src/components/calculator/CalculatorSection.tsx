@@ -1,6 +1,6 @@
-import { Download, GitCompare, Share2, X, type LucideIcon } from "lucide-react";
-import { useRef, useState } from "react";
-import { useCalculator } from "../../hooks/useCalculator";
+import { Download, GitCompare, Share2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { usePersistedCalculator } from "../../hooks/usePersistedCalculator";
 import {
   SUPPORTS_SHARE,
   saveResultImage,
@@ -11,7 +11,9 @@ import { Card } from "../ui/Card";
 import { AmortizationChart } from "./AmortizationChart";
 import { CalculatorForm } from "./CalculatorForm";
 import { ComparisonPanel } from "./ComparisonPanel";
+import { EmptyResultState } from "./EmptyResultState";
 import { ExtraPaymentsManager } from "./ExtraPaymentsManager";
+import { ImageActionButton } from "./ImageActionButton";
 import { ResultExportCards } from "./ResultExportCards";
 import { ResultsSummary } from "./ResultsSummary";
 
@@ -29,43 +31,28 @@ async function runImageAction(
   }
 }
 
-function ImageActionButton({
-  icon: Icon,
-  label,
-  onClick,
-  disabled,
-}: {
-  icon: LucideIcon;
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      title={label}
-      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-line text-ink-soft transition-colors hover:border-teal hover:text-teal disabled:cursor-not-allowed disabled:opacity-40"
-    >
-      <Icon size={16} />
-    </button>
-  );
-}
+const COMPARING_STORAGE_KEY = "quitai:calculator:isComparing";
 
-function EmptyResultState() {
-  return (
-    <div className="flex h-full min-h-96 items-center justify-center border border-dashed border-line px-6 text-center text-ink-soft">
-      Preencha os campos ao lado para ver a simulação.
-    </div>
-  );
+function readStoredIsComparing(): boolean {
+  try {
+    return localStorage.getItem(COMPARING_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
 }
 
 export function CalculatorSection() {
-  const calculatorA = useCalculator();
-  const calculatorB = useCalculator();
-  const [isComparing, setIsComparing] = useState(false);
+  const calculatorA = usePersistedCalculator("A");
+  const calculatorB = usePersistedCalculator("B");
+  const [isComparing, setIsComparing] = useState(readStoredIsComparing);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(COMPARING_STORAGE_KEY, String(isComparing));
+    } catch {
+      // localStorage unavailable (e.g. private browsing) — comparison mode just won't persist
+    }
+  }, [isComparing]);
   const [isExportingSingle, setIsExportingSingle] = useState(false);
   const [isExportingCompare, setIsExportingCompare] = useState(false);
   const [isSharingSingle, setIsSharingSingle] = useState(false);

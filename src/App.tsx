@@ -1,9 +1,10 @@
-import { Header } from "./components/layout/Header";
-import { Footer } from "./components/layout/Footer";
-import { Hero } from "./components/home/Hero";
+import { AuthModal } from "./components/auth/AuthModal";
 import { CalculatorSection } from "./components/calculator/CalculatorSection";
-import { SystemsComparison } from "./components/sections/SystemsComparison";
+import { Hero } from "./components/home/Hero";
+import { Footer } from "./components/layout/Footer";
+import { Header } from "./components/layout/Header";
 import { FAQSection } from "./components/sections/FAQSection";
+import { SystemsComparison } from "./components/sections/SystemsComparison";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <FAQSection />
       </main>
       <Footer />
+      <AuthModal />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { calculateAmortization } from "../utils/amortization";
 import { validateCalculatorInput } from "../utils/validators";
 import type {
   AmortizationSystem,
+  CalculatorInput,
   CalculatorResult,
   ExtraPayment,
   ExtraPaymentType,
@@ -22,15 +23,19 @@ function createExtraPaymentId(): string {
     : `extra-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-export function useCalculator() {
-  const [propertyValue, setPropertyValue] = useState(DEFAULTS.propertyValue);
-  const [downPayment, setDownPayment] = useState(DEFAULTS.downPayment);
-  const [annualInterestRatePercent, setAnnualInterestRatePercent] = useState(
-    DEFAULTS.annualInterestRatePercent,
+export function useCalculator(initial?: CalculatorInput) {
+  const [propertyValue, setPropertyValue] = useState(
+    initial?.propertyValue ?? DEFAULTS.propertyValue,
   );
-  const [termMonths, setTermMonths] = useState(DEFAULTS.termMonths);
-  const [system, setSystem] = useState<AmortizationSystem>(DEFAULTS.system);
-  const [extraPayments, setExtraPayments] = useState<ExtraPayment[]>([]);
+  const [downPayment, setDownPayment] = useState(initial?.downPayment ?? DEFAULTS.downPayment);
+  const [annualInterestRatePercent, setAnnualInterestRatePercent] = useState(
+    initial ? initial.annualInterestRate * 100 : DEFAULTS.annualInterestRatePercent,
+  );
+  const [termMonths, setTermMonths] = useState(initial?.termMonths ?? DEFAULTS.termMonths);
+  const [system, setSystem] = useState<AmortizationSystem>(initial?.system ?? DEFAULTS.system);
+  const [extraPayments, setExtraPayments] = useState<ExtraPayment[]>(
+    initial?.extraPayments ?? [],
+  );
 
   const errors = useMemo(
     () =>
@@ -74,6 +79,15 @@ export function useCalculator() {
     setExtraPayments((current) => current.filter((payment) => payment.id !== id));
   }
 
+  function setInput(input: CalculatorInput) {
+    setPropertyValue(input.propertyValue);
+    setDownPayment(input.downPayment);
+    setAnnualInterestRatePercent(input.annualInterestRate * 100);
+    setTermMonths(input.termMonths);
+    setSystem(input.system);
+    setExtraPayments(input.extraPayments);
+  }
+
   return {
     propertyValue,
     setPropertyValue,
@@ -89,6 +103,7 @@ export function useCalculator() {
     addExtraPayment,
     updateExtraPayment,
     removeExtraPayment,
+    setInput,
     errors,
     isValid,
     result,
