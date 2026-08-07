@@ -1,6 +1,7 @@
-import { Plus, Power, PowerOff, Trash2 } from "lucide-react";
+import { Lock, Plus, Power, PowerOff, Trash2 } from "lucide-react";
 import type { useCalculator } from "../../hooks/useCalculator";
 import { useCurrencyInput } from "../../hooks/useCurrencyInput";
+import { useAuthStore } from "../../hooks/useAuthStore";
 import { validateExtraPaymentMonth } from "../../utils/validators";
 import type { ExtraPayment, ExtraPaymentType } from "../../types/calculator";
 
@@ -111,6 +112,15 @@ function ExtraPaymentRow({
 export function ExtraPaymentsManager({ calculator }: { calculator: Calculator }) {
   const { extraPayments, addExtraPayment, updateExtraPayment, removeExtraPayment, termMonths } =
     calculator;
+  const { user, openAuthModal } = useAuthStore();
+
+  function handleAdd() {
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    addExtraPayment();
+  }
 
   return (
     <div className="flex flex-col gap-3">
@@ -120,14 +130,19 @@ export function ExtraPaymentsManager({ calculator }: { calculator: Calculator })
         </span>
         <button
           type="button"
-          onClick={addExtraPayment}
+          onClick={handleAdd}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal transition-colors hover:text-teal-strong cursor-pointer"
         >
-          <Plus size={14} /> Adicionar
+          {user ? <Plus size={14} /> : <Lock size={14} />} Adicionar
         </button>
       </div>
 
-      {extraPayments.length === 0 ? (
+      {!user ? (
+        <p className="border border-dashed border-line px-4 py-5 text-sm text-ink-soft">
+          Entre na sua conta para adicionar aportes extras e simular o impacto do FGTS, 13º
+          salário ou qualquer pagamento avulso no saldo devedor.
+        </p>
+      ) : extraPayments.length === 0 ? (
         <p className="border border-dashed border-line px-4 py-5 text-sm text-ink-soft">
           Nenhum aporte extra adicionado. Simule o impacto do FGTS, 13º salário ou qualquer
           pagamento avulso no saldo devedor.

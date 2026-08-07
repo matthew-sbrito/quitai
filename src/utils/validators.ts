@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export interface CalculatorFieldErrors {
   propertyValue?: string;
   downPayment?: string;
@@ -45,3 +47,18 @@ export function validateExtraPaymentMonth(
   if (month > termMonths) return `O mês deve ser até ${termMonths}.`;
   return undefined;
 }
+
+export const authInputSchema = z
+  .object({
+    email: z.string().min(1, "Informe seu e-mail."),
+    password: z
+      .string()
+      .min(1, "Informe sua senha.")
+      .min(6, "A senha deve ter pelo menos 6 caracteres."),
+  })
+  .refine((data) => z.email().safeParse(data.email).success, {
+    message: "Informe um e-mail válido.",
+    path: ["email"],
+  });
+
+export type AuthInput = z.infer<typeof authInputSchema>;
